@@ -85,16 +85,16 @@ fi
 echo "[2/6] Verifying SHA256 checksum of $CANON_TARBALL..."
 echo "$CANON_SHA256  $DL_DIR/$CANON_TARBALL" | sha256sum -c -
 
-# --- 2. Extract Canon amd64 .deb & download libcupsimage2 (amd64) ---
-echo "[3/6] Extracting Canon amd64 driver and fetching libcupsimage2..."
+# --- 2. Extract Canon amd64 .deb & download libcupsimage2t64 (amd64) ---
+echo "[3/6] Extracting Canon amd64 driver and fetching libcupsimage2t64..."
 tar -xzf "$DL_DIR/$CANON_TARBALL" -C "$BUILD_DIR" "$CANON_DEB_REL"
 mkdir -p "$EXTRACTED" "$CUPSIMG_DIR"
 dpkg-deb -x "$BUILD_DIR/$CANON_DEB_REL" "$EXTRACTED"
 
-if ! ls "$DL_DIR"/libcupsimage2_*_amd64.deb >/dev/null 2>&1; then
-  (cd "$DL_DIR" && apt-get download libcupsimage2:amd64)
+if ! ls "$DL_DIR"/libcupsimage2t64_*_amd64.deb >/dev/null 2>&1; then
+  (cd "$DL_DIR" && apt-get download libcupsimage2t64:amd64)
 fi
-CUPSIMG_DEB="$(ls -1 "$DL_DIR"/libcupsimage2_*_amd64.deb | tail -n 1)"
+CUPSIMG_DEB="$(ls -1 "$DL_DIR"/libcupsimage2t64_*_amd64.deb | tail -n 1)"
 dpkg-deb -x "$CUPSIMG_DEB" "$CUPSIMG_DIR"
 
 # --- 3. Stage package contents ---
